@@ -1,0 +1,46 @@
+{
+  "name": "smartidima-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal portfolio for Smart Idima — data scientist & full-stack engineer.",
+  "author": {
+    "name": "Smart Idima",
+    "email": "smartabayomi@gmail.com",
+    "url": "https://smartidima.com"
+  },
+  "homepage": "https://smartidima.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tramsnf/smartidima.com.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "fetch:github": "tsx scripts/fetch-github.ts"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.1.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.469.0",
+    "next": "16.2.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "16.2.6",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^4.1.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
