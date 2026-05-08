@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ---------- Design Tokens ---------- */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  --font-display: var(--font-instrument-serif), "Cambria", "Times New Roman", serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-quart: cubic-bezier(0.5, 1, 0.89, 1);
+
+  --container-prose: 76rem;
+
+  --shadow-elevation: 0 0.5rem 2rem -0.75rem rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(255 255 255 / 0.04) inset;
+}
+
+/* ---------- Base palette (dark default) ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0a0c10;
+  --surface: #13161d;
+  --surface-strong: #1b1f28;
+  --border: #262a33;
+  --fg: #f5f2ea;
+  --fg-muted: #a6adbb;
+  --fg-subtle: #6b7180;
+  --brand: #5b6cff;
+  --accent: #ffb627;
+  --success: #3dd68c;
+  --danger: #ff5b5b;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg: #f5f2ea;
+    --surface: #eae6dc;
+    --surface-strong: #ddd7ca;
+    --border: #1b1f28;
+    --fg: #0a0c10;
+    --fg-muted: #3d424d;
+    --fg-subtle: #6e737d;
+    --brand: #3145e6;
+    --accent: #c97900;
+    --success: #1f7a4d;
+    --danger: #b31b1b;
+  }
+}
+
+/* ---------- Reset polish ---------- */
+
+* {
+  border-color: color-mix(in oklab, var(--border) 100%, transparent);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv02", "cv11";
+  line-height: 1.65;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
+  color: var(--fg);
+}
+
+/* ---------- Focus ring (visible only on keyboard) ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Typography helpers ---------- */
+
+.font-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+/* ---------- Subtle grid background utility ---------- */
+
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 60%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 60%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* ---------- Scrollbar (subtle, dark-friendly) ---------- */
+
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: var(--surface-strong) transparent;
+  }
+}
+
+/* ---------- Marquee keyframes ---------- */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-strong);
+  color: var(--fg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  z-index: 100;
+  transition: top 200ms var(--ease-expo);
+}
+
+.skip-to-content:focus-visible {
+  top: 1rem;
+}

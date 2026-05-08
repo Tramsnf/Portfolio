@@ -1,0 +1,41 @@
+export const SITE = {
+  name: "Smart Idima",
+  shortName: "Smart Idima",
+  title: "Smart Idima — Data Scientist & Full-Stack Engineer",
+  description:
+    "Data scientist and full-stack engineer with 8+ years of experience shipping production ML, analytics, and security systems for utility operations. Currently architecting RPRS and building grid-reliability ML at ComEd (Exelon).",
+  url: "https://smartidima.com",
+  locale: "en_US",
+  email: "smartabayomi@gmail.com",
+  phone: "+1-331-274-3660",
+  location: "Bensenville, IL",
+  social: {
+    github: "https://github.com/Tramsnf",
+    linkedin: "https://linkedin.com/in/smart-idima",
+    scholar: "https://scholar.google.com/citations?user=b2JXTpIAAAAJ&hl=en&oi=ao",
+  },
+  ogImage: "/og.png",
+  themeColor: "#0a0c10",
+  keywords: [
+    "Smart Idima",
+    "data scientist",
+    "full-stack engineer",
+    "machine learning engineer",
+    "LLM engineer",
+    "Exelon",
+    "ComEd",
+    "RPRS",
+    "NERC CIP",
+    "utility analytics",
+    "time-series forecasting",
+    "Next.js",
+    "Python",
+    "TypeScript",
+    "PostgreSQL",
+    "Power BI",
+    "cybersecurity",
+    "Western Illinois University",
+  ],
+} as const;
+
+export type SiteConfig = typeof SITE;
