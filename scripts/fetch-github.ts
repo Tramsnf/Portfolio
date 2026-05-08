@@ -62,6 +62,7 @@ async function main() {
   await mkdir(dirname(OUTPUT), { recursive: true });
   await writeFile(OUTPUT, JSON.stringify(repos, null, 2) + "\n", "utf8");
 
+  // eslint-disable-next-line no-console
   console.log(`Wrote ${repos.length} repos to ${OUTPUT}`);
 }
 

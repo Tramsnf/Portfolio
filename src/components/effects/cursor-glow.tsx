@@ -13,11 +13,12 @@ export function CursorGlow() {
     if (window.matchMedia("(hover: none)").matches) return;
 
     let rafId = 0;
-    let target = { x: 0, y: 0 };
-    let current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const target = { x: 0, y: 0 };
+    const current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
     const onMove = (e: PointerEvent) => {
-      target = { x: e.clientX, y: e.clientY };
+      target.x = e.clientX;
+      target.y = e.clientY;
     };
 
     const tick = () => {
